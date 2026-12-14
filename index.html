@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengelola ISBN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fira+Mono&family=Fira+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#c97a9a;--navy2:#d98aa9;--teal:#eea2bf;--teal-muda:#fff0f5;--kuning:#fbe1ea;--abu:#fff8fa;--teks:#5a3a48;--redup:#9b7887;
+  --garis:#f6dde6;--hijau:#3f9a6e;--merah:#cf4b5c;--judul:#a8587a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Fira Sans','Segoe UI',Arial,sans-serif;color:var(--teks);line-height:1.6;min-height:100vh;background:var(--abu)}
+.hero{background:linear-gradient(135deg,#fbd9e5,#f7c8d9);color:var(--judul);padding:38px 18px 0;}
+.hero .dalam{max-width:820px;margin:auto}
+.label{font-family:'Fira Mono',monospace;font-size:12px;letter-spacing:3px;color:#c97a9a;text-transform:uppercase}
+h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:3rem;line-height:1;margin:12px 0 8px;letter-spacing:-1px}
+h1 span{color:#e27fa6}
+.sub{color:#8a5a6e;margin:0 0 22px;max-width:560px}
+.pita{background:#fff0f5;color:var(--judul);margin:0 -18px;padding:10px 18px;font-size:14px}
+.pita .dalam{display:flex;flex-wrap:wrap;gap:6px 22px}
+.isi{max-width:820px;margin:auto;padding:10px 18px 30px}
+h2{font-family:'Archivo Black',sans-serif;font-weight:400;color:var(--judul);font-size:1.25rem;margin:0 0 12px;text-transform:uppercase;letter-spacing:.3px}
+.kotak{background:#fff;border-top:6px solid var(--navy);padding:22px 22px 18px;margin:24px 0;box-shadow:0 8px 22px -14px rgba(201,122,154,.45)}
+.kotak.teal{border-top-color:var(--teal)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:0;padding:12px 14px;font-size:16px;border:2px solid var(--garis);border-radius:4px;background:#fff;color:var(--teks);outline:none;font-family:'Fira Mono',monospace}
+input:focus{border-color:var(--teal)}
+button{padding:12px 24px;font-size:16px;font-weight:700;font-family:inherit;background:var(--teal);color:#fff;text-shadow:0 1px 1px rgba(150,60,95,.35);border:0;border-radius:4px;cursor:pointer}
+button:hover{background:var(--navy)}
+.contoh{font-family:'Fira Mono',monospace;font-size:13px;color:var(--redup);margin:12px 0 0}
+.contoh a{color:var(--judul);margin-right:10px;cursor:pointer}
+.tabel{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-family:'Fira Mono',monospace}
+td,th{padding:6px;text-align:center;border-bottom:1px solid var(--garis)}
+th{background:var(--navy);color:#fff;font-family:'Fira Sans',sans-serif;font-weight:600}
+.valid{color:var(--hijau);font-weight:700}
+.salah{color:var(--merah);font-weight:700}
+.rumus{background:var(--teal-muda);border-left:5px solid var(--teal);padding:10px 14px;margin:14px 0 0;font-family:'Fira Mono',monospace;font-size:14px}
+small{color:var(--redup)}
+.buku{display:flex;gap:16px;align-items:flex-start}.buku img{width:110px;border-radius:3px;box-shadow:6px 6px 0 var(--kuning);flex-shrink:0}.buku div{min-width:0}
+footer{margin-top:30px;padding:20px 18px;text-align:center;font-size:13px;color:var(--judul);background:#fbd9e5}
+footer b{color:var(--judul);font-weight:600}
+@media (max-width:480px){.buku{flex-direction:column}h1{font-size:2.4rem}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="dalam">
+  <div class="label">Project Matematika Diskrit · Aritmetika Modular</div>
+  <h1>Pengelola <span>ISBN</span></h1>
+  <p class="sub">Periksa nomor ISBN, lihat langkah hitungnya, hitung check digit, dan temukan data serta cover buku.</p>
+</div>
+<div class="pita"><div class="dalam"><span><b>Feby Sujepti</b></span><span>NIM <b>F1E126013</b></span><span>Prodi <b>Sistem Informasi</b></span></div></div>
+</section>
+
+<div class="isi">
+<div class="kotak">
+  <h2>01 · Periksa &amp; Cari Buku</h2>
+  <form id="form">
+    <input id="isbn" placeholder="Masukkan ISBN-10 atau ISBN-13" inputmode="text" autocomplete="off">
+    <button>Periksa</button>
+  </form>
+  <div class="contoh">Contoh:
+    <a href="#" data-i="9780262033848">9780262033848</a>
+    <a href="#" data-i="0439708184">0439708184</a>
+    <a href="#" data-i="9780262033849">9780262033849</a>
+  </div>
+</div>
+
+<div id="hasil"><div class="kotak" id="cek-js"><b>Halaman belum aktif.</b> Kalau tulisan ini tidak hilang, berarti file ini dibuka di aplikasi yang tidak bisa menjalankan program (JavaScript). Buka file ini pakai <b>Chrome</b>.</div></div>
+
+<div class="kotak teal">
+  <h2>02 · Hitung Check Digit</h2>
+  <form id="formDigit">
+    <input id="tanpaCek" placeholder="9 digit (ISBN-10) atau 12 digit (ISBN-13)" inputmode="numeric" autocomplete="off">
+    <button>Hitung</button>
+  </form>
+  <div id="hasilDigit"></div>
+  <p class="rumus">ISBN-13: bobot 1, 3, 1, 3, … → check digit = (10 − total mod 10) mod 10<br>ISBN-10: bobot 10, 9, …, 2 → check digit = (11 − total mod 11) mod 11 (10 ditulis X)</p>
+</div>
+</div>
+<footer><b>Feby Sujepti</b> · F1E126013 · Program Studi Sistem Informasi · Project Matematika Diskrit</footer>
+
+<script>
+// ============ BAGIAN 1 : RUMUS ISBN (ARITMETIKA MODULO) ============
+function bersihkan(s){ return s.replace(/[-\s]/g, "").toUpperCase(); }
+
+function cekIsbn(isbn){
+  let jenis, modulus, bobot;
+  if (/^\d{9}[\dX]$/.test(isbn)) { jenis = "ISBN-10"; modulus = 11; bobot = [10,9,8,7,6,5,4,3,2,1]; }
+  else if (/^\d{13}$/.test(isbn)) { jenis = "ISBN-13"; modulus = 10; bobot = [1,3,1,3,1,3,1,3,1,3,1,3,1]; }
+  else return null;
+  let total = 0, langkah = [];
+  for (let i = 0; i < isbn.length; i++) {
+    const digit = isbn[i] === "X" ? 10 : Number(isbn[i]);   // X bernilai 10
+    const hasil = digit * bobot[i];
+    total += hasil;
+    langkah.push([i + 1, isbn[i], bobot[i], hasil]);
+  }
+  const sisa = total % modulus;
+  return { jenis, modulus, langkah, total, sisa, valid: sisa === 0 };
+}
+
+function keIsbn13(isbn10){
+  const dasar = "978" + isbn10.slice(0, 9);
+  let t = 0; for (let i = 0; i < 12; i++) t += Number(dasar[i]) * (i % 2 ? 3 : 1);
+  return dasar + ((10 - t % 10) % 10);
+}
+function keIsbn10(isbn13){
+  const dasar = isbn13.slice(3, 12);
+  let t = 0; for (let i = 0; i < 9; i++) t += Number(dasar[i]) * (10 - i);
+  const d = (11 - t % 11) % 11;
+  return dasar + (d === 10 ? "X" : d);
+}
+
+// ============ BAGIAN 2 : AMBIL DATA BUKU DARI INTERNET ============
+const OL = "https://openlibrary.org";
+let pesanError = [];
+async function ambilJson(url){
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 20000);
+    const r = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(t);
+    if (r.status === 404) return null;               // data memang tidak ada
+    if (!r.ok) throw new Error("HTTP " + r.status + (r.status === 429 ? " (Too Many Requests)" : ""));
+    return await r.json();
+  } catch (err) {
+    pesanError.push(new URL(url).host + ": " + (err.name === "AbortError" ? "waktu habis (20 detik)" : err.message));
+    return null;
+  }
+}
+const teks = v => (v && typeof v === "object") ? (v.value || "") : (v || "");
+
+async function cariOpenLibrary(isbn){
+  const edisi = await ambilJson(OL + "/isbn/" + isbn + ".json");
+  if (!edisi) return await cariOpenLibraryCadangan(isbn);
+  const kodeKarya = edisi.works && edisi.works[0] ? edisi.works[0].key : null;
+  const karya = kodeKarya ? (await ambilJson(OL + kodeKarya + ".json")) || {} : {};
+  let kode = (edisi.authors || []).map(a => a.key).filter(Boolean);
+  if (!kode.length) kode = (karya.authors || []).map(a => a.author && a.author.key).filter(Boolean);
+  const penulis = await Promise.all(kode.slice(0, 3).map(k => ambilJson(OL + k + ".json")));
+  const nama = penulis.filter(x => x && x.name).map(x => x.name);
+
+  let profil = null;
+  if (penulis[0] && penulis[0].name) {
+    const daftar = (await ambilJson(OL + kode[0] + "/works.json?limit=1")) || {};
+    profil = { nama: penulis[0].name, lahir: penulis[0].birth_date || "-", karya: karya.title || "-",
+               jumlah: daftar.size || "-", bio: teks(penulis[0].bio) };
+  }
+  let rating = null, jumlah = 0;
+  if (kodeKarya) {
+    const r = ((await ambilJson(OL + kodeKarya + "/ratings.json")) || {}).summary || {};
+    if (r.count) { rating = Math.round(r.average * 10) / 10; jumlah = r.count; }
+  }
+  const sampul = (edisi.covers || []).filter(c => c > 0);
+  return { judul: edisi.title + (edisi.subtitle ? ": " + edisi.subtitle : ""),
+    penulis: nama.join(", ") || edisi.by_statement || "-", penerbit: (edisi.publishers || []).join(", ") || "-",
+    tahun: edisi.publish_date || "-", halaman: edisi.number_of_pages || "-",
+    sinopsis: teks(karya.description) || teks(edisi.description) || "Tidak ada sinopsis.",
+    sampul: sampul.length ? "https://covers.openlibrary.org/b/id/" + sampul[0] + "-M.jpg" : "",
+    rating, jumlah, sumber: "Open Library (internet)", profil };
+}
+
+// Cara cadangan Open Library (tanpa pengalihan alamat)
+async function cariOpenLibraryCadangan(isbn){
+  const d = await ambilJson(OL + "/api/books?bibkeys=ISBN:" + isbn + "&format=json&jscmd=data");
+  const b = d && d["ISBN:" + isbn];
+  if (!b) return null;
+  return { judul: b.title + (b.subtitle ? ": " + b.subtitle : ""),
+    penulis: (b.authors || []).map(a => a.name).join(", ") || "-",
+    penerbit: (b.publishers || []).map(x => x.name).join(", ") || "-",
+    tahun: b.publish_date || "-", halaman: b.number_of_pages || "-", sinopsis: "Tidak ada sinopsis.",
+    sampul: (b.cover || {}).medium || "", rating: null, jumlah: 0, sumber: "Open Library (internet)", profil: null };
+}
+
+async function cariGoogle(isbn){
+  const d = await ambilJson("https://www.googleapis.com/books/v1/volumes?q=isbn:" + isbn);
+  if (!d || !d.totalItems) return null;
+  const v = d.items[0].volumeInfo;
+  return { judul: v.title, penulis: (v.authors || []).join(", ") || "-", penerbit: v.publisher || "-",
+    tahun: v.publishedDate || "-", halaman: v.pageCount || "-", sinopsis: v.description || "Tidak ada sinopsis.",
+    sampul: ((v.imageLinks || {}).thumbnail || "").replace("http://", "https://"),
+    rating: v.averageRating, jumlah: v.ratingsCount || 0, sumber: "Google Books (internet)", profil: null };
+}
+
+async function cariPenulis(nama){
+  const d = await ambilJson(OL + "/search/authors.json?q=" + encodeURIComponent(nama));
+  if (!d || !d.docs || !d.docs.length) return null;
+  const p = d.docs[0];
+  return { nama: p.name, lahir: p.birth_date || "-", karya: p.top_work || "-", jumlah: p.work_count || "-", bio: "" };
+}
+
+// Katalog cadangan, dipakai kalau internet / server buku gagal
+const KATALOG = [{"isbn": "9780262033848", "judul": "Introduction to Algorithms (3rd Edition)", "penulis": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein", "penerbit": "MIT Press", "tahun": 2009, "halaman": 1292, "sinopsis": "Buku teks algoritma yang banyak dipakai di kampus: pengurutan, struktur data, graf, pemrograman dinamis, sampai teori bilangan.", "lahir": "1956", "karya": "Introduction to Algorithms"}, {"isbn": "9780073383095", "judul": "Discrete Mathematics and Its Applications (7th Edition)", "penulis": "Kenneth H. Rosen", "penerbit": "McGraw-Hill", "tahun": 2012, "halaman": "-", "sinopsis": "Buku Matematika Diskrit: logika, himpunan, teori bilangan, kombinatorika, graf, dan pohon.", "lahir": "-", "karya": "Discrete Mathematics and Its Applications"}, {"isbn": "9780131103627", "judul": "The C Programming Language (2nd Edition)", "penulis": "Brian W. Kernighan, Dennis M. Ritchie", "penerbit": "Prentice Hall", "tahun": 1988, "halaman": 272, "sinopsis": "Buku klasik bahasa C yang ditulis oleh pembuat bahasa C sendiri.", "lahir": "1942", "karya": "The C Programming Language"}, {"isbn": "9781593279288", "judul": "Python Crash Course (2nd Edition)", "penulis": "Eric Matthes", "penerbit": "No Starch Press", "tahun": 2019, "halaman": 544, "sinopsis": "Pengantar pemrograman Python untuk pemula, dilengkapi proyek game, visualisasi data, dan aplikasi web.", "lahir": "-", "karya": "Python Crash Course"}, {"isbn": "9780132350884", "judul": "Clean Code: A Handbook of Agile Software Craftsmanship", "penulis": "Robert C. Martin", "penerbit": "Prentice Hall", "tahun": 2008, "halaman": 464, "sinopsis": "Panduan menulis kode program yang rapi, mudah dibaca, dan mudah dirawat.", "lahir": "5 Desember 1952", "karya": "Clean Code"}, {"isbn": "9780201633610", "judul": "Design Patterns: Elements of Reusable Object-Oriented Software", "penulis": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides", "penerbit": "Addison-Wesley", "tahun": 1994, "halaman": 395, "sinopsis": "Membahas 23 pola desain untuk pemrograman berorientasi objek.", "lahir": "13 Maret 1961", "karya": "Design Patterns"}, {"isbn": "9780134685991", "judul": "Effective Java (3rd Edition)", "penulis": "Joshua Bloch", "penerbit": "Addison-Wesley", "tahun": 2018, "halaman": 412, "sinopsis": "Kumpulan praktik terbaik menulis program Java.", "lahir": "28 Agustus 1961", "karya": "Effective Java"}, {"isbn": "9780439708180", "judul": "Harry Potter and the Sorcerer's Stone", "penulis": "J. K. Rowling", "penerbit": "Scholastic", "tahun": 1999, "halaman": 309, "sinopsis": "Harry Potter, anak yatim piatu, mengetahui dirinya penyihir dan mulai bersekolah di Hogwarts.", "lahir": "31 Juli 1965", "karya": "Harry Potter"}, {"isbn": "9780743273565", "judul": "The Great Gatsby", "penulis": "F. Scott Fitzgerald", "penerbit": "Scribner", "tahun": 2004, "halaman": 180, "sinopsis": "Novel klasik Amerika tentang Jay Gatsby dan kehidupan mewah tahun 1920-an.", "lahir": "24 September 1896", "karya": "The Great Gatsby"}, {"isbn": "9780451524935", "judul": "1984", "penulis": "George Orwell", "penerbit": "Signet Classic", "tahun": 1950, "halaman": 328, "sinopsis": "Novel distopia tentang negara yang mengawasi seluruh kehidupan warganya.", "lahir": "25 Juni 1903", "karya": "1984"}, {"isbn": "9789793062792", "judul": "Laskar Pelangi", "penulis": "Andrea Hirata", "penerbit": "Bentang Pustaka", "tahun": 2005, "halaman": 529, "sinopsis": "Kisah sepuluh anak dari keluarga sederhana di Belitung yang berjuang untuk tetap bersekolah.", "lahir": "24 Oktober 1967", "karya": "Laskar Pelangi"}];
+function dariKatalog(isbn13){
+  const k = KATALOG.find(x => x.isbn === isbn13);
+  if (!k) return null;
+  return { judul: k.judul, penulis: k.penulis, penerbit: k.penerbit, tahun: k.tahun, halaman: k.halaman,
+    sinopsis: k.sinopsis, sampul: "", rating: null, jumlah: 0, sumber: "Katalog di dalam website",
+    profil: { nama: k.penulis.split(",")[0], lahir: k.lahir, karya: k.karya, jumlah: "-", bio: "" } };
+}
+
+// ============ BAGIAN 3 : TAMPILAN ============
+const e = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kotak = isi => '<div class="kotak">' + isi + "</div>";
+const hasilEl = document.getElementById("hasil");
+hasilEl.innerHTML = kotak('<span class="valid">Halaman aktif ✔</span> Silakan ketik ISBN lalu tekan Cek, atau ketuk salah satu contoh.');
+
+async function proses(teks){
+  const isbn = bersihkan(teks);
+  const h = cekIsbn(isbn);
+  if (!h) { hasilEl.innerHTML = kotak('<span class="salah">Format salah.</span> ISBN harus 10 atau 13 digit angka (ISBN-10 boleh diakhiri X).'); return; }
+
+  const baris = h.langkah.map(l => "<tr><td>" + l.join("</td><td>") + "</td></tr>").join("");
+  let out = kotak(
+    "<h2>" + h.jenis + " " + isbn + " : " + (h.valid ? '<span class="valid">VALID ✔</span>' : '<span class="salah">TIDAK VALID ✘</span>') + "</h2>" +
+    '<div class="tabel"><table><tr><th>Posisi</th><th>Digit</th><th>Bobot</th><th>Digit × Bobot</th></tr>' + baris + "</table></div>" +
+    "<p class=\"rumus\">Total = <b>" + h.total + "</b><br>" + h.total + " mod " + h.modulus + " = <b>" + h.sisa + "</b> " +
+    (h.valid ? "→ sisa 0, jadi ISBN valid" : "→ sisa bukan 0, jadi ISBN tidak valid") + "</p>");
+  if (!h.valid) { hasilEl.innerHTML = out; return; }
+
+  const isbn13 = isbn.length === 13 ? isbn : keIsbn13(isbn);
+  const isbn10 = isbn.length === 10 ? isbn : (isbn.startsWith("978") ? keIsbn10(isbn) : null);
+  out += kotak("ISBN-13: <b>" + isbn13 + "</b>" + (isbn10 ? " &nbsp;|&nbsp; ISBN-10: <b>" + isbn10 + "</b>" : ""));
+  hasilEl.innerHTML = out + kotak("<small>Mencari data buku di internet...</small>");
+
+  pesanError = [];
+  const buku = await cariOpenLibrary(isbn13) || (isbn10 && await cariOpenLibrary(isbn10)) || await cariGoogle(isbn13) || dariKatalog(isbn13);
+  if (!buku) {
+    hasilEl.innerHTML = out + kotak("<b>Data buku tidak ditemukan.</b><br><small>" +
+      (pesanError.length ? pesanError.map(e).join("<br>") : "Server bisa dihubungi, tetapi buku dengan ISBN ini belum terdaftar di Open Library maupun Google Books.") + "</small>");
+    return;
+  }
+  const rating = buku.sumber.startsWith("Katalog") ? "Hanya tersedia jika data diambil dari internet." : buku.rating ? "⭐".repeat(Math.round(buku.rating)) + " " + buku.rating + " / 5 (" + buku.jumlah + " penilai)" : "Belum ada rating.";
+  out += kotak('<div class="buku">' + (buku.sampul ? '<img src="' + e(buku.sampul) + '" alt="Sampul buku">' : "") +
+    "<div><h2>" + e(buku.judul) + "</h2>" +
+    "<b>Penulis:</b> " + e(buku.penulis) + "<br><b>Penerbit:</b> " + e(buku.penerbit) +
+    "<br><b>Tahun terbit:</b> " + e(buku.tahun) + "<br><b>Jumlah halaman:</b> " + e(buku.halaman) +
+    "<br><b>Rating:</b> " + rating + "</div></div>" +
+    "<p><b>Sinopsis:</b> " + e(buku.sinopsis.slice(0, 600)) + "</p><small>Sumber data: " + buku.sumber + "</small>");
+  hasilEl.innerHTML = out + kotak("<small>Mencari profil penulis...</small>");
+
+  const p = buku.profil || (buku.penulis !== "-" ? await cariPenulis(buku.penulis.split(",")[0]) : null);
+  if (p) out += kotak("<h2>Profil Penulis</h2><b>Nama:</b> " + e(p.nama) + "<br><b>Lahir:</b> " + e(p.lahir) +
+    "<br><b>Karya terkenal:</b> " + e(p.karya) + "<br><b>Jumlah karya:</b> " + e(p.jumlah) +
+    (p.bio ? "<p><b>Biografi:</b> " + e(p.bio.slice(0, 500)) + "</p>" : ""));
+  hasilEl.innerHTML = out;
+}
+
+// ============ BAGIAN 4 : HITUNG CHECK DIGIT ============
+document.getElementById("formDigit").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const s = bersihkan(document.getElementById("tanpaCek").value), out = document.getElementById("hasilDigit");
+  let total = 0, rumus, digit;
+  if (/^\d{9}$/.test(s)) {
+    for (let i = 0; i < 9; i++) total += Number(s[i]) * (10 - i);
+    const d = (11 - total % 11) % 11; digit = d === 10 ? "X" : String(d);
+    rumus = "Bobot 10, 9, ..., 2 → total = " + total + "<br>(11 − " + total + " mod 11) mod 11 = (11 − " + (total % 11) + ") mod 11 = <b>" + digit + "</b>";
+  } else if (/^\d{12}$/.test(s)) {
+    for (let i = 0; i < 12; i++) total += Number(s[i]) * (i % 2 ? 3 : 1);
+    digit = String((10 - total % 10) % 10);
+    rumus = "Bobot 1, 3, 1, 3, ... → total = " + total + "<br>(10 − " + total + " mod 10) mod 10 = (10 − " + (total % 10) + ") mod 10 = <b>" + digit + "</b>";
+  } else { out.innerHTML = '<p class="salah">Masukkan 9 digit (ISBN-10) atau 12 digit (ISBN-13) tanpa check digit.</p>'; return; }
+  out.innerHTML = '<p class="rumus">' + rumus + '</p><p>Check digit: <span class="valid">' + digit + "</span> → ISBN lengkap: <b>" + s + digit + "</b></p>";
+});
+
+document.getElementById("form").addEventListener("submit", ev => { ev.preventDefault(); proses(document.getElementById("isbn").value); });
+document.querySelectorAll("[data-i]").forEach(a => a.addEventListener("click", ev => {
+  ev.preventDefault(); document.getElementById("isbn").value = a.dataset.i; proses(a.dataset.i);
+}));
+</script>
+</body>
+</html>
